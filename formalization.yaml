@@ -10,8 +10,8 @@ project:
     statements false with one graph on 37 vertices: twelve disjoint triangles and a hub joined by
     one edge to one vertex of each triangle. It has 48 edges and forest number 25, while the
     complement has even mode 34, giving right-hand sides 28 (ceiling) and 26 (floor).
-  authors: ["SLIME"]
-  responsible_maintainers: ["SLIME"]
+  authors: ["Vlad George Iftode"]
+  responsible_maintainers: ["Vlad George Iftode"]
   license: "Apache-2.0"
 
 sources:
@@ -27,13 +27,9 @@ sources:
     authors: ["D. Bhattacharjee"]
     id: "https://hexagonmath.org/pdf/2610.00501v1"
     type: "article"
-    relationship: "background"
-    note: "Gives a larger counterexample (chains of K_4, 56 vertices). The 37-vertex graph here is a different, smaller construction."
+    relationship: "independently-proves"
+    note: "Refutes the conjecture with chains of K_4 on 56 vertices, for all four readings (ceiling or floor, two readings of the even mode). This formalization proves the same four statements false with a different, smaller graph on 37 vertices (twelve triangles and a hub), found and checked independently; the 37-vertex construction is this formalization's own contribution, and the Lean proof is not a formalization of the article's argument."
     author_endorsement: "not-contacted"
-  - title: "37-vertex counterexample"
-    type: "original-proof"
-    relationship: "other"
-    note: "The graph and the verification are ours; the proof is a kernel-checked computation plus a short counting argument for the forest number."
 
 classification:
   arxiv: ["math.CO"]
@@ -56,7 +52,7 @@ automation:
     - method: "autonomous"
       framework: "SLIME"
       tool_setup: "Lean 4 with Mathlib, run through GitHub Actions."
-  notes: "Written by SLIME. The statement file is Challenge.lean; Solution.lean supplies the proofs."
+  notes: "The 37-vertex graph, the Lean statements and the proofs were written autonomously by SLIME; the responsible human authors and maintainers are listed under project. The statement file is Challenge.lean; Solution.lean supplies the proofs."
 
 fidelity:
   divergences: "The even mode is formalized in both readings the informal definition allows. The conjecture's ceiling is also stated with a floor."
