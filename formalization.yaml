@@ -20,7 +20,8 @@ sources:
     id: "http://cms.dt.uh.edu/faculty/delavinae/research/wowii/"
     type: "web post"
     location: "Conjecture 66"
-    relationship: "formalizes"
+    note: "States the conjecture refuted here."
+    relationship: "background"
     author_endorsement: "not-contacted"
   - title: "A counterexample to a conjecture of Graffiti.pc on the forest number"
     authors: ["D. Bhattacharjee"]
