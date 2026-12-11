@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Graffiti66.conjecture66",
+    "Graffiti66.conjecture66_global",
+    "Graffiti66.conjecture66_floor",
+    "Graffiti66.conjecture66_floor_global"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

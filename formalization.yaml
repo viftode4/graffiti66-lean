@@ -1,0 +1,85 @@
+version: "v0.4"
+
+project:
+  name: "Graffiti.pc Conjecture 66 (Written on the Wall II): a 37-vertex counterexample"
+  description: >-
+    Conjecture 66 of DeLaVina's Graffiti.pc (Written on the Wall II) bounds the forest number of a
+    connected graph G from below by twice the ceiling of em(complement of G) divided by the
+    average degree of G, where em is the even mode of the degree sequence. The even mode has two
+    readings and the ceiling may have been meant as a floor. We prove all four resulting
+    statements false with one graph on 37 vertices: twelve disjoint triangles and a hub joined by
+    one edge to one vertex of each triangle. It has 48 edges and forest number 25, while the
+    complement has even mode 34, giving right-hand sides 28 (ceiling) and 26 (floor).
+  authors: ["SLIME"]
+  responsible_maintainers: ["SLIME"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors: ["E. DeLaVina"]
+    id: "http://cms.dt.uh.edu/faculty/delavinae/research/wowii/"
+    type: "web post"
+    location: "Conjecture 66"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "A counterexample to a conjecture of Graffiti.pc on the forest number"
+    authors: ["D. Bhattacharjee"]
+    id: "https://hexagonmath.org/pdf/2610.00501v1"
+    type: "article"
+    relationship: "background"
+    note: "Gives a larger counterexample (chains of K_4, 56 vertices). The 37-vertex graph here is a different, smaller construction."
+    author_endorsement: "not-contacted"
+  - title: "37-vertex counterexample"
+    type: "original-proof"
+    relationship: "other"
+    note: "The graph and the verification are ours; the proof is a kernel-checked computation plus a short counting argument for the forest number."
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C07"]
+
+status:
+  scope: "All four readings (ceiling or floor; two readings of the even mode) of Conjecture 66 are false."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Graffiti66.conjecture66"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      framework: "SLIME"
+      tool_setup: "Lean 4 with Mathlib, run through GitHub Actions."
+  notes: "Written by SLIME. The statement file is Challenge.lean; Solution.lean supplies the proofs."
+
+fidelity:
+  divergences: "The even mode is formalized in both readings the informal definition allows. The conjecture's ceiling is also stated with a floor."
+
+review:
+  status: "unchecked"
+  notes: "An earlier version was submitted to google-deepmind/formal-conjectures (pull request 9452), where a maintainer asked for the long proof to live in a separate repository."
+
+alignment:
+  namespace: "Graffiti66"
+  statements:
+    - source: "Conjecture 66, as printed"
+      lean: "Graffiti66.conjecture66"
+      module: "Challenge"
+      status: "proved"
+    - source: "Conjecture 66, second reading of the even mode"
+      lean: "Graffiti66.conjecture66_global"
+      module: "Challenge"
+      status: "proved"
+    - source: "Conjecture 66 with floor"
+      lean: "Graffiti66.conjecture66_floor"
+      module: "Challenge"
+      status: "proved"
+    - source: "Conjecture 66 with floor, second reading"
+      lean: "Graffiti66.conjecture66_floor_global"
+      module: "Challenge"
+      status: "proved"
